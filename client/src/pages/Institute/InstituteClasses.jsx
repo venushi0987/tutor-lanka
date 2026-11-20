@@ -1,16 +1,4 @@
-import React, { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { fetchMyClasses, deleteClass } from '../../store/slices/classSlice';
-import { useNavigate } from 'react-router-dom';
-
-const InstituteClasses = () => {
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
-  const myClasses = useSelector(state => state.classes.myClasses);
-
-  useEffect(() => {
-    dispatch(fetchMyClasses());
-  }, [dispatch]);
+ 
 
   const handleDelete = (id) => {
     if (!confirm('Delete this class?')) return;
